@@ -529,17 +529,68 @@ a:hover{ text-decoration: none; }
   position: relative;
   z-index: 2;
 }
-.article-hero--with-banner{
-  min-height: clamp(250px, 32vw, 390px);
-}
-.article-hero--with-banner .article-hero__content{
-  padding-top: clamp(325px, 16vw, 210px);
-  padding-bottom: clamp(34px, 5vw, 60px);
-}
 .article-hero h1{
   margin: 8px 0 8px;
   font-size: clamp(1.8rem, 3.2vw, 2.7rem);
   letter-spacing: -0.02em;
+}
+/* The banner image is a 16x9 grid of tiles; show whole rows only. */
+.hero-decode{
+  position: relative;
+  aspect-ratio: 16 / 3;
+  margin: 0 0 clamp(18px, 3vw, 26px);
+  overflow: hidden;
+  border: 1px solid var(--line2);
+  background: var(--panel2);
+}
+.hero-decode img{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+@media (max-width: 700px){
+  .hero-decode{ aspect-ratio: 16 / 4; }
+}
+.hero-decode__latent{
+  image-rendering: pixelated;
+}
+.hero-decode__full{
+  opacity: 0;
+  filter: blur(12px);
+  transform: scale(1.03);
+  transition: opacity 900ms ease, filter 1400ms ease, transform 1400ms ease;
+}
+.hero-decode.is-decoded .hero-decode__full{
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+.hero-decode__label{
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  padding: 2px 8px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: #fff;
+  background: rgba(0, 47, 167, 0.85);
+}
+.hero-decode__label::before{ content: "z"; }
+.hero-decode.is-decoded .hero-decode__label::before{ content: "x̂"; }
+@media (hover: hover){
+  .hero-decode.is-decoded:hover .hero-decode__full{
+    opacity: 0;
+    filter: blur(12px);
+    transition-duration: 450ms;
+  }
+  .hero-decode.is-decoded:hover .hero-decode__label::before{ content: "z"; }
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-decode__full{ transition: none; }
 }
 .article-tags{
   margin-top: 10px;
@@ -553,52 +604,6 @@ a:hover{ text-decoration: none; }
 .article-hero h1{
   position: relative;
   z-index: 2;
-}
-.hero-banner-figure{
-  position: absolute;
-  left: 50%;
-  top: clamp(-18px, 0vw, 6px);
-
-  width: 100vw;
-  margin: 0;
-  z-index: 0;
-  opacity: 0.34;
-  transform: translateX(-50%) translateY(0);
-  transition: opacity 180ms linear, transform 180ms linear;
-  pointer-events: none;
-  overflow: hidden;
-}
-.hero-banner-figure img{
-  width: 100%;
-  height: clamp(220px, 26vw, 330px);
-  object-fit: cover;
-  display: block;
-}
-.hero-banner-figure::after{
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to bottom, rgba(243,232,222,0.06), rgba(243,232,222,0.22)),
-    linear-gradient(to bottom, rgba(243,232,222,0.0) 0%, rgba(243,232,222,0.18) 40%, rgba(243,232,222,0.76) 50%, rgba(243,232,222,0.96) 62%, rgba(243,232,222,1) 100%);
-}
-.page-project--vae .hero-banner-figure::after{
-  background:
-    linear-gradient(to bottom, rgba(243,232,222,0.02), rgba(243,232,222,0.10)),
-    linear-gradient(to bottom, rgba(243,232,222,0.0) 0%, rgba(243,232,222,0.10) 42%, rgba(243,232,222,0.44) 54%, rgba(243,232,222,0.72) 66%, rgba(243,232,222,0.90) 100%);
-}
-.theme-dark .hero-banner-figure::after{
-  background:
-    linear-gradient(to bottom, rgba(20,26,34,0.08), rgba(20,26,34,0.28)),
-    linear-gradient(to bottom, rgba(20,26,34,0.0) 0%, rgba(20,26,34,0.18) 40%, rgba(20,26,34,0.78) 50%, rgba(20,26,34,0.96) 62%, rgba(20,26,34,1) 100%);
-}
-.theme-dark.page-project--vae .hero-banner-figure::after{
-  background:
-    linear-gradient(to bottom, rgba(20,26,34,0.03), rgba(20,26,34,0.12)),
-    linear-gradient(to bottom, rgba(20,26,34,0.0) 0%, rgba(20,26,34,0.10) 42%, rgba(20,26,34,0.40) 54%, rgba(20,26,34,0.70) 66%, rgba(20,26,34,0.88) 100%);
-}
-.hero-banner-figure figcaption{
-  display: none;
 }
 .hero-credit{
   margin-top: 4px;
@@ -656,19 +661,6 @@ a:hover{ text-decoration: none; }
   text-align: right;
 }
 @media (max-width: 900px){
-  .article-hero--with-banner{
-    min-height: clamp(220px, 58vw, 320px);
-  }
-  .article-hero--with-banner .article-hero__content{
-    padding-top: clamp(112px, 28vw, 164px);
-    padding-bottom: clamp(28px, 8vw, 48px);
-  }
-  .hero-banner-figure{
-    top: 8px;
-  }
-  .hero-banner-figure img{
-    height: clamp(180px, 42vw, 240px);
-  }
   .hero-overlay{
     position: static;
     display: block;

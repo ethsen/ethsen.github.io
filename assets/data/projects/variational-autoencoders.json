@@ -8,10 +8,9 @@
   "featured": true,
   "thumbnail": "assets/img/projects/variational-autoencoders/card.webp",
   "heroFigure": {
-    "src": "assets/img/projects/variational-autoencoders/project_header_grid.png",
-    "alt": "Project header grid",
-    "wide": false,
-    "noBorder": true
+    "src": "assets/img/projects/variational-autoencoders/banner.webp",
+    "latent": "assets/img/projects/variational-autoencoders/banner_latent.png",
+    "alt": "Grid of paintings from the WikiArt dataset"
   },
   "tags": [
     "generative modeling",

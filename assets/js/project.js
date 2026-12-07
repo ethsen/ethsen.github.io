@@ -1,6 +1,5 @@
 let projectsIndexCachePromise = null;
 const projectCache = new Map();
-let heroBannerFadeCleanup = null;
 
 async function loadProjectsIndex() {
   if (!projectsIndexCachePromise) {
@@ -615,42 +614,21 @@ function collectBlockTableEntries(tables = null, opts = {}) {
   return entries;
 }
 
-function bindHeroBannerFade(hero, banner) {
-  if (typeof heroBannerFadeCleanup === "function") {
-    heroBannerFadeCleanup();
-    heroBannerFadeCleanup = null;
+// Hero banner that "decodes": a tiny pixelated copy of the image (the latent z)
+// shows first, then the full image (the reconstruction x-hat) resolves on top.
+function renderHeroBanner(fig) {
+  const full = el("img", { class: "hero-decode__full", src: assetUrl(fig.src), alt: fig.alt || "" });
+  const layers = [];
+  if (fig.latent) {
+    layers.push(el("img", { class: "hero-decode__latent", src: assetUrl(fig.latent), alt: "", "aria-hidden": "true" }));
   }
-  if (!hero || !banner || typeof window === "undefined") return;
+  layers.push(full, el("span", { class: "hero-decode__label", "aria-hidden": "true" }));
+  const banner = el("figure", { class: "hero-decode" }, layers);
 
-  let rafId = 0;
-  const update = () => {
-    rafId = 0;
-    const rect = hero.getBoundingClientRect();
-    const fadeDistance = Math.max(220, Math.min(420, rect.height * 0.75));
-    const progress = Math.max(0, Math.min(1, -rect.top / fadeDistance));
-    const isHeroStrong = banner.classList.contains("hero-banner-figure--strong");
-    const startOpacity = isHeroStrong ? 0.76 : 0.56;
-    const endOpacity = isHeroStrong ? 0.00 : 0.10;
-    const opacity = startOpacity - progress * (startOpacity - endOpacity);
-    const translateY = progress * 18;
-    banner.style.opacity = String(Math.max(endOpacity, opacity));
-    banner.style.transform = `translateX(-50%) translateY(${translateY}px)`;
-  };
-
-  const requestUpdate = () => {
-    if (rafId) return;
-    rafId = window.requestAnimationFrame(update);
-  };
-
-  window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", requestUpdate);
-  requestUpdate();
-
-  heroBannerFadeCleanup = () => {
-    window.removeEventListener("scroll", requestUpdate);
-    window.removeEventListener("resize", requestUpdate);
-    if (rafId) window.cancelAnimationFrame(rafId);
-  };
+  const reveal = () => requestAnimationFrame(() => banner.classList.add("is-decoded"));
+  if (full.complete && full.naturalWidth) reveal();
+  else full.addEventListener("load", reveal, { once: true });
+  return banner;
 }
 
 function bindInlineFootnotes(block, footnotes) {
@@ -1141,27 +1119,9 @@ async function initProjectPage() {
 
   const hero = document.querySelector(".article-hero");
   if (hero) {
-    if (typeof heroBannerFadeCleanup === "function") {
-      heroBannerFadeCleanup();
-      heroBannerFadeCleanup = null;
-    }
-    hero.querySelectorAll(".hero-overlay").forEach(node => node.remove());
-    hero.querySelectorAll(".hero-banner-figure").forEach(node => node.remove());
-    hero.classList.toggle("article-hero--with-banner", Boolean(p.heroFigure?.src));
-    document.body.classList.toggle("page-project--vae", p.slug === "variational-autoencoders");
+    hero.querySelectorAll(".hero-overlay, .hero-decode").forEach(node => node.remove());
     if (p.heroFigure?.src) {
-      const heroFig = renderFigure({
-        ...p.heroFigure,
-        caption: null
-      });
-      if (heroFig) {
-        heroFig.classList.add("hero-banner-figure");
-        if (p.slug === "variational-autoencoders") {
-          heroFig.classList.add("hero-banner-figure--strong");
-        }
-        hero.insertBefore(heroFig, hero.firstChild);
-        bindHeroBannerFade(hero, heroFig);
-      }
+      hero.insertBefore(renderHeroBanner(p.heroFigure), hero.firstChild);
     }
     if (p.heroOverlay?.src) {
       const useDark = document.documentElement.classList.contains("theme-dark");
