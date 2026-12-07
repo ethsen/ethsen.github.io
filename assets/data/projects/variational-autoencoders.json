@@ -57,42 +57,21 @@
       {
         "title": "Introduction",
         "paragraphs": [
-          "About one month ago, I re-read Chapter 30 of <em>Foundations of Computer Vision</em> <span class=\"citation\">(Torralba et al., 2024)</span> which covers the concept of representation learning. In this chapter, Torralba presents a learning problem that feels ever so familiar when viewed from a certain perspective<span class=\"fn-ref\">1</span>. Formally, that is to take an input $x \\in X$ and compose it into an abstract representation $z \\in Z$.",
+          "About one month ago, I re-read Chapter 30 of <em>Foundations of Computer Vision</em> <span class=\"citation\">(Torralba et al., 2024)</span> which covers the concept of representation learning. In this chapter, Torralba presents a learning problem that feels ever so familiar when viewed from a certain perspective. Formally, that is to take an input $x \\in X$ and compose it into an abstract representation $z \\in Z$.",
           "The representation learning problem presents an interesting opportunity to study how we construct the abstract representation $z$ and how it can be composed for later use. Namely, by studying the representation of an abstraction we can better interpret how downstream judgements are made.",
           "All methods of forming representations make use of pretext tasks that guide the formation of the structure of the abstract space. Through this, we are able to control for the information that is transmitted or ignored. These tasks are either compressive or predictive. In predictive tasks, we use labels to form the representation that is most relevant to the given task. Namely, we impose a prexisting structure over the representation which is most useful for a completing a task. Then, compressive tasks encourage the model to form its own representations by fitting the data through a bottleneck. More simply, we ask the model to compress the data into a limited space, keeping only the information needed to reconstruct it. We can think of compressive tasks as an approach that embodies <em>Occam's Razor</em> <span class=\"citation\">(Torralba et al., 2024)</span>.",
           "The primary focus of my project is to explore compressive tasks, while briefly inspecting predictive tasks to compare how they differ in their representational approach. Specfically, I focus this exploration on the Variational Autoencoder (VAE). The VAE's goal is to take an input $x$, encode it into $z$, and then attempt to reconstruct $x$ based on our abstract representation $z$. Through this process, the model learns a latent representation that preserves what is essential for reconstruction, while being forced into a simple and compact form. It captures the core structure of the data, much like a mental representation captures the essence of an object rather than every detail.",
           "I explore the VAE through its original paper and supporting work to establish the technical foundation of this project. I then conduct experiments on the WikiArt dataset <span class=\"citation\">(Tan et al., 2019)</span> to study how different VAE variants construct their latent spaces. An art dataset is particularly well suited for this purpose, as it presents a rich and inherently abstract domain. By examining how a model represents paintings, we gain insight into how it interprets visual structure, which in turn allows us to ask why it makes certain judgments.",
-          "Some of these experiments include performing latent space<span class=\"fn-ref\">2</span> probing and classification tests to study the quality and organization of the latent embeddings. Beyond just reviewing VAEs, I sought to answer two questions that arose during my exploration:",
+          "Some of these experiments include performing latent space<span class=\"fn-ref\">1</span> probing and classification tests to study the quality and organization of the latent embeddings. Beyond just reviewing VAEs, I sought to answer two questions that arose during my exploration:",
           "I must make clear that this project does not propose a new model; rather, it synthesizes existing theory and uses empirical analysis as a lens for interpretation. Fundamentally, I sought to explore the principles underlying generative modeling and how one of the most foundational models in this space approaches the representation learning problem."
         ],
         "footnotes": [
           {
             "number": 1,
-            "text": "Throughout this report I include some thought experiment blurbs that I found useful in forming my intuitive understanding of the topics presented."
-          },
-          {
-            "number": 2,
             "text": "I often interchange latent and abstract space, but they describe exactly the same thing."
           }
         ],
         "inlineQuotes": [
-          {
-            "afterParagraph": 0,
-            "paragraphs": [
-              "Think of an orange cube. What we picture in our mind when thinking on this cube, is an abstract representation of it. That is, there isn't a literal cube present, that we can observe through our senses. The cube exists in our mind, and due to our familiarity with something as simple as a cube, our mental image is incredibly rich.",
-              "Our representation is so rich that if you think again on your original orange cube, you could very easily color it blue, green, or red and maybe even place a ball on top. Our mind is incredibly well suited at composing basic concepts and forms to construct more complex representations. After all, this compositional process is the foundation of how we form knowledge. The cube exercise is especially easy to appreciate because it contains some of the most fundamental abstract concepts in colors, shapes, and perspective.",
-              "Here, we can return to our originally defined learning problem with a sense of familiarity. The learned representation, $z$, what we are after, is an abstraction of the data, $x$, much like our internal representation of a cube is to that of a cube, which could be immediately perceived."
-            ],
-            "variant": "thought"
-          },
-          {
-            "afterParagraph": 4,
-            "paragraphs": [
-              "Think of a VAE as a painter. Suppose this painter seeks to study a landscape and paint it. When studying the landscape, the artist decomposes the painting into its simplest forms, such as shapes, color, and lighting. This allows the painter to paint it not from its explicit form, but from an abstract representation that exists in their mind.",
-              "A landscape is harder to abstract than an orange cube, but we can still try to do so. Think on a vista you have recently seen, and attempt to picture it in your mind. Due to the complexity and richness of the vista, it may not be as easy to picture. Certainly not as easy as a cube. The difficulty of this exercise is what interests me most when studying it through a VAE."
-            ],
-            "variant": "thought"
-          },
           {
             "afterParagraph": 5,
             "paragraphs": [

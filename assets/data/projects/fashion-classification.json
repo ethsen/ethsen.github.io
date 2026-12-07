@@ -37,13 +37,6 @@
       "kind": "secondary"
     }
   ],
-  "heroOverlay": {
-    "src": "assets/img/projects/fashion-classification/test.gif",
-    "alt": "Animated fashion overlay",
-    "animate": true,
-    "creditText": "Animation by hilbrandbos",
-    "creditHref": "https://giphy.com/hilbrandbos"
-  },
   "glance": {
     "problem": "Designer labels on runway imagery can be predicted with high accuracy for the wrong reasons: models may exploit stable scene context (runway, lighting, venue cues) rather than garment attributes. The goal is to understand how model capacity affects both performance and the interpretability/semantic quality of learned representations when those shortcuts are reduced.",
     "approach": "We compare ResNet-18/34/50 baselines (scratch and ImageNet-pretrained) against two lightweight FashionNet variants (Small \u22481M params, Medium \u22485M). We run three phases: (I) unmasked training to surface shortcut behavior, (II) DeepLabV3-ResNet-101 person segmentation to remove background context and force garment-centric learning, and (III) aggressive augmentation on unmasked data as a shortcut-suppression alternative. We analyze models with Grad-CAM and nearest-neighbor retrieval in embedding space.",
