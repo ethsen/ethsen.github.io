@@ -14,6 +14,9 @@
         "planning",
         "state estimation"
       ],
+      "mainTags": [
+        "robotics"
+      ],
       "tech": []
     },
     {
@@ -24,10 +27,14 @@
       "kicker": "robotics",
       "year": 2025,
       "featured": false,
-      "thumbnail": "assets/img/projects/beat-the-expert-il-rl/thumbnail.png",
+      "thumbnail": "assets/img/projects/beat-the-expert-il-rl/card.webp",
       "tags": [
         "imitation learning",
         "autonomous racing"
+      ],
+      "mainTags": [
+        "robotics",
+        "reinforcement learning"
       ],
       "tech": [
         "Python",
@@ -49,6 +56,9 @@
         "planning",
         "trajectory"
       ],
+      "mainTags": [
+        "robotics"
+      ],
       "tech": []
     },
     {
@@ -59,10 +69,13 @@
       "kicker": "computer vision",
       "year": 2025,
       "featured": true,
-      "thumbnail": "assets/img/projects/fashion-classification/idesigner.png",
+      "thumbnail": "assets/img/projects/fashion-classification/card.webp",
       "tags": [
         "vision",
         "deep learning"
+      ],
+      "mainTags": [
+        "fashion"
       ],
       "tech": [
         "Python",
@@ -82,6 +95,9 @@
         "slam",
         "localization"
       ],
+      "mainTags": [
+        "robotics"
+      ],
       "tech": [
         "Python",
         "NumPy"
@@ -98,6 +114,10 @@
       "thumbnail": "assets/img/projects/sim2real-droneracing/example.gif",
       "tags": [
         "deep learning"
+      ],
+      "mainTags": [
+        "reinforcement learning",
+        "robotics"
       ],
       "tech": [
         "Python",
@@ -119,6 +139,9 @@
         "vision",
         "spatial modeling"
       ],
+      "mainTags": [
+        "sports"
+      ],
       "tech": [
         "PyTorch",
         "StatsBomb"
@@ -137,6 +160,10 @@
         "offline RL",
         "value estimation"
       ],
+      "mainTags": [
+        "sports",
+        "reinforcement learning"
+      ],
       "tech": [
         "Python",
         "PyTorch"
@@ -150,10 +177,13 @@
       "kicker": "robotics",
       "year": 2025,
       "featured": false,
-      "thumbnail": "assets/img/projects/ukf-orientation-estimation/thumbnail.png",
+      "thumbnail": "assets/img/projects/ukf-orientation-estimation/card.webp",
       "tags": [
         "state estimation",
         "sensor fusion"
+      ],
+      "mainTags": [
+        "robotics"
       ],
       "tech": [
         "Python",
@@ -168,11 +198,14 @@
       "kicker": "generative modeling",
       "year": 2026,
       "featured": true,
-      "thumbnail": "assets/img/projects/variational-autoencoders/project_header_grid.png",
+      "thumbnail": "assets/img/projects/variational-autoencoders/card.webp",
       "tags": [
         "generative modeling",
         "vision",
         "deep learning"
+      ],
+      "mainTags": [
+        "art"
       ],
       "tech": [
         "Python",

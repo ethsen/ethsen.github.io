@@ -5,8 +5,8 @@
   "summary": "Bootstrapped PPO with a pre-trained HG-DAGGER policy to improve sample efficiency in autonomous racing, surpassing the easiest expert demonstration but falling short on harder expert traces.",
   "kicker": "robotics",
   "year": 2025,
-  "featured": true,
-  "thumbnail": "assets/img/projects/beat-the-expert-il-rl/thumbnail.png",
+  "featured": false,
+  "thumbnail": "assets/img/projects/beat-the-expert-il-rl/card.webp",
   "tags": [
     "imitation learning",
     "autonomous racing"

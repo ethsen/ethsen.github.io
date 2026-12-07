@@ -6,7 +6,7 @@
   "kicker": "robotics",
   "year": 2025,
   "featured": false,
-  "thumbnail": "assets/img/projects/ukf-orientation-estimation/thumbnail.png",
+  "thumbnail": "assets/img/projects/ukf-orientation-estimation/card.webp",
   "tags": [
     "state estimation",
     "sensor fusion"

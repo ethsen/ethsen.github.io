@@ -6,6 +6,7 @@
   "kicker": "sports analytics",
   "year": 2025,
   "featured": false,
+  "thumbnail": "assets/img/projects/socceriq-function/image.png",
   "tags": [
     "offline RL",
     "value estimation"

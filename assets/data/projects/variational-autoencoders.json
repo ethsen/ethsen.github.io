@@ -6,7 +6,7 @@
   "kicker": "generative modeling",
   "year": 2026,
   "featured": true,
-  "thumbnail": "assets/img/projects/variational-autoencoders/project_header_grid.png",
+  "thumbnail": "assets/img/projects/variational-autoencoders/card.webp",
   "heroFigure": {
     "src": "assets/img/projects/variational-autoencoders/project_header_grid.png",
     "alt": "Project header grid",
