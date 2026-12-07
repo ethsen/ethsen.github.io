@@ -2,44 +2,35 @@
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // Add a tiny “boot” class for any future animation hooks.
-  document.documentElement.classList.add("boot");
+  const initTheme = () => {
+    const toggle = document.getElementById("theme-toggle");
+    if (!toggle) return;
 
-  const toggle = document.getElementById("theme-toggle");
-  if (!toggle) return;
+    const root = document.documentElement;
+    const applyTheme = (isDark) => {
+      root.classList.toggle("theme-dark", isDark);
+      toggle.textContent = isDark ? "Light mode" : "Dark mode";
+      toggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+      if (typeof window.updateThemeIcons === "function") {
+        window.updateThemeIcons();
+      }
+    };
 
-  const root = document.documentElement;
-  const stored = (() => {
-    try {
-      return localStorage.getItem("theme");
-    } catch {
-      return null;
-    }
-  })();
+    // The inline <head> script already set the initial class; sync the button to it.
+    applyTheme(root.classList.contains("theme-dark"));
 
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initialDark = stored ? stored === "dark" : prefersDark;
-
-  const applyTheme = (isDark) => {
-    root.classList.toggle("theme-dark", isDark);
-    toggle.textContent = isDark ? "Light mode" : "Dark mode";
-    toggle.setAttribute("aria-pressed", isDark ? "true" : "false");
-    if (typeof window.updateThemeIcons === "function") {
-      window.updateThemeIcons();
-    }
+    toggle.addEventListener("click", () => {
+      const isDark = !root.classList.contains("theme-dark");
+      applyTheme(isDark);
+      try {
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+      } catch {
+        // Ignore storage failures.
+      }
+    });
   };
 
-  applyTheme(initialDark);
-
-  toggle.addEventListener("click", () => {
-    const isDark = !root.classList.contains("theme-dark");
-    applyTheme(isDark);
-    try {
-      localStorage.setItem("theme", isDark ? "dark" : "light");
-    } catch {
-      // Ignore storage failures.
-    }
-  });
+  initTheme();
 
   const initAboutNote = () => {
     const note = document.querySelector(".about__note");
@@ -77,21 +68,6 @@
   };
 
   initAboutNote();
-
-  const controls = document.querySelectorAll("[data-gallery]");
-  if (controls.length) {
-    controls.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const dir = btn.getAttribute("data-gallery");
-        const delta = dir === "prev" ? -1 : 1;
-        const targetId = btn.getAttribute("data-gallery-target");
-        const gallery = targetId ? document.getElementById(targetId) : document.getElementById("about-gallery");
-        if (!gallery) return;
-        const cardWidth = gallery.firstElementChild ? gallery.firstElementChild.getBoundingClientRect().width : 240;
-        gallery.scrollBy({ left: delta * (cardWidth + 12), behavior: "smooth" });
-      });
-    });
-  }
 
   const lightboxState = (() => {
     if (!window.__lightboxState) window.__lightboxState = {};
@@ -166,7 +142,7 @@
   };
 
   const bindLightboxImages = () => {
-    const galleryImages = document.querySelectorAll(".about img, #about-gallery img, .proj-body img");
+    const galleryImages = document.querySelectorAll(".about img, .proj-body img");
     if (!galleryImages.length) return;
 
     galleryImages.forEach(img => {

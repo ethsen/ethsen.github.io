@@ -1,0 +1,6 @@
+# GitHub Pages builds this site with Jekyll. Pages use _layouts/default.html,
+# which holds the shared <head>, analytics, theme script, and nav.
+title: Ethan Senatore
+exclude:
+  - scripts/
+  - README.md

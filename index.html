@@ -1,58 +1,10 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BT2KLE9C2J"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-BT2KLE9C2J');
-  </script>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Ethan Senatore | Portfolio</title>
-  <meta name="description" content="Selected projects and brief background." />
-  <script>
-    (() => {
-      try {
-        const stored = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const isDark = stored ? stored === "dark" : prefersDark;
-        document.documentElement.classList.toggle("theme-dark", isDark);
-      } catch {
-        // Ignore storage failures.
-      }
-    })();
-  </script>
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" as="image" href="assets/img/scene_light.png" />
-  <link rel="preload" as="image" href="assets/img/scene_dark.png" />
-  <link rel="preload" as="image" href="assets/img/about/about_page_light.png" />
-  <link rel="preload" as="image" href="assets/img/about/about_page_dark.png" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <script defer src="assets/js/main.js"></script>
-  <script defer src="assets/js/project.js"></script>
-</head>
-
-<body class="page-home">
-  <a class="skip" href="#content">Skip to content</a>
-
-  <header class="topbar">
-    <nav class="nav">
-      <a class="brand" href="./">
-        <span class="brand__mark">◇</span>
-        <span class="brand__text">Ethan Senatore</span>
-      </a>
-
-      <div class="nav__links">
-        <a class="btn btn--small btn--ghost" href="./about/">About</a>
-        <button class="btn btn--small btn--ghost" id="theme-toggle" type="button">Dark mode</button>
-      </div>
-    </nav>
-  </header>
-
+---
+layout: default
+title: Ethan Senatore | Portfolio
+description: Selected projects and brief background.
+body_class: page-home
+projects_js: true
+---
   <main id="content" class="container">
     <section class="home">
       <div class="intro">
@@ -109,15 +61,15 @@
           </div>
           <div class="intro__media">
             <div class="intro__photo-stack">
-              <img class="intro__photo" src="assets/img/about/profile.jpeg" alt="Portrait of Ethan Senatore" loading="lazy" />
+              <img class="intro__photo" src="/assets/img/about/profile.jpeg" alt="Portrait of Ethan Senatore" loading="lazy" />
               <div class="intro__links">
                 <a class="btn btn--small btn--icon" href="mailto:ethsen@seas.upenn.edu" aria-label="Email" title="Email">
-                  <img class="btn__icon btn__icon--light" src="assets/img/email_logo.png" alt="" loading="lazy" />
-                  <img class="btn__icon btn__icon--dark" src="assets/img/email_logo_dark.png" alt="" loading="lazy" />
+                  <img class="btn__icon btn__icon--light" src="/assets/img/email_logo.png" alt="" loading="lazy" />
+                  <img class="btn__icon btn__icon--dark" src="/assets/img/email_logo_dark.png" alt="" loading="lazy" />
                 </a>
                 <a class="btn btn--small btn--ghost btn--icon" href="https://www.linkedin.com/in/ethansenatore/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                  <img class="btn__icon btn__icon--lg btn__icon--light" src="assets/img/linkedin_logo.png" alt="" loading="lazy" />
-                  <img class="btn__icon btn__icon--lg btn__icon--dark" src="assets/img/linkedin_logo_dark.png" alt="" loading="lazy" />
+                  <img class="btn__icon btn__icon--lg btn__icon--light" src="/assets/img/linkedin_logo.png" alt="" loading="lazy" />
+                  <img class="btn__icon btn__icon--lg btn__icon--dark" src="/assets/img/linkedin_logo_dark.png" alt="" loading="lazy" />
                 </a>
               </div>
             </div>
@@ -155,5 +107,3 @@
       </section>
     </section>
   </main>
-</body>
-</html>

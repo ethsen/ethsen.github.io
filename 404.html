@@ -1,51 +1,17 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BT2KLE9C2J"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-BT2KLE9C2J');
-  </script>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>404 | Retro Wireframe</title>
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" as="image" href="assets/img/scene_light.png" />
-  <link rel="preload" as="image" href="assets/img/scene_dark.png" />
-  <link rel="preload" as="image" href="assets/img/about/about_page_light.png" />
-  <link rel="preload" as="image" href="assets/img/about/about_page_dark.png" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <script defer src="assets/js/main.js"></script>
-</head>
-
-<body>
-  <header class="topbar">
-    <nav class="nav">
-      <a class="brand" href="./">
-        <span class="brand__mark">◇</span>
-        <span class="brand__text">Ethan Senatore</span>
-      </a>
-      <div class="nav__links">
-        <a href="./">Projects</a>
-        <a href="./about/">About</a>
-        <a href="./resume/">Resume</a>
-      </div>
-    </nav>
-  </header>
-
-  <main class="container">
+---
+layout: default
+title: 404 | Ethan Senatore
+permalink: /404.html
+---
+  <main id="content" class="container">
     <section class="hero hero--compact">
       <div class="card card--wide">
         <p class="kicker">signal lost</p>
         <h1>404</h1>
         <p class="muted">That page isn’t in this sector.</p>
         <div class="row">
-          <a class="btn" href="./">Return home</a>
-          <a class="btn btn--ghost" href="./">Browse projects</a>
+          <a class="btn" href="/">Return home</a>
+          <a class="btn btn--ghost" href="/#projects">Browse projects</a>
         </div>
       </div>
     </section>
@@ -54,8 +20,5 @@
   <footer class="footer">
     <div class="container footer__inner">
       <span class="muted">© <span id="year"></span> Ethan Senatore</span>
-      <span class="muted">fallback route</span>
     </div>
   </footer>
-</body>
-</html>

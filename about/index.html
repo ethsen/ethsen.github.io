@@ -1,54 +1,11 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BT2KLE9C2J"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-BT2KLE9C2J');
-  </script>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>About | Ethan Senatore</title>
-  <script>
-    (() => {
-      try {
-        const stored = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const isDark = stored ? stored === "dark" : prefersDark;
-        document.documentElement.classList.toggle("theme-dark", isDark);
-      } catch {
-        // Ignore storage failures.
-      }
-    })();
-  </script>
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" as="image" href="../assets/img/scene_light.png" />
-  <link rel="preload" as="image" href="../assets/img/scene_dark.png" />
-  <link rel="preload" as="image" href="../assets/img/about/about_page_light.png" />
-  <link rel="preload" as="image" href="../assets/img/about/about_page_dark.png" />
-  <link rel="stylesheet" href="../assets/css/style.css" />
-  <script defer src="../assets/js/main.js"></script>
-</head>
-
-<body class="page-about">
-  <header class="topbar">
-    <nav class="nav">
-      <a class="brand" href="../">
-        <span class="brand__mark">◇</span>
-        <span class="brand__text">Ethan Senatore</span>
-      </a>
-      <div class="nav__links">
-        <a class="btn btn--small btn--ghost is-active" href="./">About</a>
-        <button class="btn btn--small btn--ghost" id="theme-toggle" type="button">Dark mode</button>
-      </div>
-    </nav>
-  </header>
-
-  <main class="container">
+---
+layout: default
+title: About | Ethan Senatore
+body_class: page-about
+background: about/about_page
+nav: about
+---
+  <main id="content" class="container">
     <article class="about">
       <header class="about__head">
         <p class="kicker">About</p>
@@ -59,7 +16,7 @@
       <section class="about__section">
         <h2>Perspective beyond the work</h2>
         <figure class="about__figure about__figure--right">
-          <img src="../assets/img/about/soccer.jpeg" alt="Placeholder for a field or soccer image" />
+          <img src="/assets/img/about/soccer.jpeg" alt="Placeholder for a field or soccer image" />
         </figure>
         <p>
         Long before robotics or machine learning became central to my life, soccer occupied that role. I was given the opportunity to continue this passion into college, where soccer offered its final and perhaps most important lessons. The constant rhythm of switching focus between competing as an athlete and a demanding academic program shaped how I approach problems today.
@@ -77,7 +34,7 @@
         <p class="muted">This section includes some of my favorite paintings.</p>
         <div class="about__entry">
           <figure class="about__figure about__figure--right about__figure--art">
-            <img src="../assets/img/about/Helen by a Chair.jpeg" alt="Helen by a Chair painting by Maurice Marinot" />
+            <img src="/assets/img/about/Helen by a Chair.jpeg" alt="Helen by a Chair painting by Maurice Marinot" />
             <figcaption>Helen by a Chair, Maurice Marinot.</figcaption>
           </figure>
           <p>
@@ -87,7 +44,7 @@
         </div>
         <div class="about__entry">
           <figure class="about__figure about__figure--left about__figure--art">
-            <img src="../assets/img/about/Nightclub.jpeg" alt="Nightclub painting by Abraham P. Hankins" />
+            <img src="/assets/img/about/Nightclub.jpeg" alt="Nightclub painting by Abraham P. Hankins" />
             <figcaption>Nightclub, Abraham P. Hankins.</figcaption>
           </figure>
           <p>
@@ -96,7 +53,7 @@
         </div>
         <div class="about__entry">
           <figure class="about__figure about__figure--right about__figure--art">
-            <img src="../assets/img/about/LastSupper.jpg" alt="The Last Supper painting by Mark Tobey" />
+            <img src="/assets/img/about/LastSupper.jpg" alt="The Last Supper painting by Mark Tobey" />
             <figcaption>The Last Supper, Mark Tobey.</figcaption>
           </figure>
           <p>
@@ -105,7 +62,7 @@
         </div>
         <div class="about__entry">
           <figure class="about__figure about__figure--left about__figure--art">
-            <img src="../assets/img/about/TheDouble.png" alt="The Double painting by Roberto Montenegro" />
+            <img src="/assets/img/about/TheDouble.png" alt="The Double painting by Roberto Montenegro" />
             <figcaption>The Double, Roberto Montenegro.</figcaption>
           </figure>
           <p>
@@ -143,5 +100,3 @@
 
     </article>
   </main>
-</body>
-</html>

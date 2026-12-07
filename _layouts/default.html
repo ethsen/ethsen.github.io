@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BT2KLE9C2J"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-BT2KLE9C2J');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ page.title }}</title>
+  {%- if page.description %}
+  <meta name="description" content="{{ page.description }}" />
+  {%- endif %}
+  {%- assign bg = page.background | default: "scene" %}
+  <script>
+    (() => {
+      let isDark = false;
+      try {
+        const stored = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        isDark = stored ? stored === "dark" : prefersDark;
+      } catch {
+        // Ignore storage failures.
+      }
+      document.documentElement.classList.toggle("theme-dark", isDark);
+      // Preload only the background for the active theme.
+      const preload = document.createElement("link");
+      preload.rel = "preload";
+      preload.as = "image";
+      preload.href = "/assets/img/{{ bg }}_" + (isDark ? "dark" : "light") + ".webp";
+      document.head.appendChild(preload);
+    })();
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  {%- if page.katex %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  {%- endif %}
+  <script defer src="/assets/js/main.js"></script>
+  {%- if page.projects_js %}
+  <script defer src="/assets/js/project.js"></script>
+  {%- endif %}
+  {%- if page.katex %}
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  {%- endif %}
+</head>
+
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="/">
+        <span class="brand__mark">◇</span>
+        <span class="brand__text">Ethan Senatore</span>
+      </a>
+
+      <div class="nav__links">
+        <a class="btn btn--small btn--ghost{% if page.nav == 'about' %} is-active{% endif %}" href="/about/">About</a>
+        <button class="btn btn--small btn--ghost" id="theme-toggle" type="button">Dark mode</button>
+      </div>
+    </nav>
+  </header>
+
+{{ content }}
+</body>
+</html>

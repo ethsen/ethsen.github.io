@@ -4,7 +4,7 @@ let heroBannerFadeCleanup = null;
 
 async function loadProjectsIndex() {
   if (!projectsIndexCachePromise) {
-    projectsIndexCachePromise = fetch(getBasePath() + "assets/data/projects/index.json", { cache: "no-store" })
+    projectsIndexCachePromise = fetch(assetUrl("assets/data/projects/index.json"))
       .then(res => {
         if (!res.ok) throw new Error("Failed to load projects index");
         return res.json();
@@ -17,22 +17,13 @@ async function loadProjectsIndex() {
 async function loadProject(slug) {
   if (!slug) return null;
   if (projectCache.has(slug)) return projectCache.get(slug);
-  const promise = fetch(getBasePath() + `assets/data/projects/${encodeURIComponent(slug)}.json`, { cache: "no-store" })
+  const promise = fetch(assetUrl(`assets/data/projects/${encodeURIComponent(slug)}.json`))
     .then(res => {
       if (!res.ok) throw new Error(`Failed to load project ${slug}`);
       return res.json();
     });
   projectCache.set(slug, promise);
   return promise;
-}
-
-// Works on root domain and on https://USER.github.io/REPO/
-function getBasePath() {
-  // If current path ends with /about/, /projects/, etc., we need to go up.
-  // We’ll detect by counting segments after the repo base.
-  const path = window.location.pathname;
-  const isInSubdir = /\/(about|projects|resume)\//.test(path);
-  return isInSubdir ? "../" : "";
 }
 
 function el(tag, attrs = {}, children = []) {
@@ -81,29 +72,11 @@ function safeLink(href) {
 }
 
 function projectUrl(slug, view = "glance") {
-  // project.html is inside /projects/
-  const inProjectsDir = /\/projects\//.test(window.location.pathname);
-  if (inProjectsDir) {
-    return `project.html?slug=${encodeURIComponent(slug)}&view=${encodeURIComponent(view)}`;
-  }
-  const base = getBasePath();
-  return `${base}projects/project.html?slug=${encodeURIComponent(slug)}&view=${encodeURIComponent(view)}`;
+  return `/projects/project.html?slug=${encodeURIComponent(slug)}&view=${encodeURIComponent(view)}`;
 }
 
 function projectThumb(p) {
-  const thumb = p.thumbnail || p.thumb;
-  if (thumb) {
-    if (thumb.startsWith("http://") || thumb.startsWith("https://")) return thumb;
-    const clean = thumb.replace(/^\//, "");
-    return getBasePath() + clean;
-  }
-  return getBasePath() + "assets/img/project-placeholder.svg";
-}
-
-function renderChips(tags) {
-  const wrap = el("div", { class: "chips" });
-  (tags || []).forEach(t => wrap.appendChild(el("span", { class: "chip", text: t })));
-  return wrap;
+  return assetUrl(p.thumbnail || p.thumb || "assets/img/project-placeholder.svg");
 }
 
 function getMainTags(project) {
@@ -191,58 +164,6 @@ async function initHomeProjects() {
   }
 
   [search, tagSel].forEach(x => x && x.addEventListener("input", apply));
-  apply();
-}
-
-async function initProjectsIndex() {
-  const grid = document.getElementById("projects-grid");
-  if (!grid) return;
-
-  const search = document.getElementById("proj-search");
-  const tagSel = document.getElementById("proj-tag");
-  const sortSel = document.getElementById("proj-sort");
-
-  const projects = await loadProjectsIndex();
-
-  // Populate tag dropdown
-  uniqueTags(projects).forEach(t => tagSel.appendChild(el("option", { value: t, text: t })));
-
-  function apply() {
-    const q = (search.value || "").trim().toLowerCase();
-    const tag = tagSel.value || "";
-    const sort = sortSel.value;
-
-    let out = [...projects];
-
-    if (tag) out = out.filter(p => getMainTags(p).includes(tag));
-    if (q) {
-      out = out.filter(p => {
-        const blob = [
-          p.title, p.summary, p.subtitle,
-          ...(p.tags || []),
-          ...(p.mainTags || []),
-          ...(p.tech || []),
-        ].filter(Boolean).join(" ").toLowerCase();
-        return blob.includes(q);
-      });
-    }
-
-    if (sort === "title") out.sort((a,b) => (a.title||"").localeCompare(b.title||""));
-    if (sort === "newest") out.sort((a,b) => (b.year||0) - (a.year||0));
-    if (sort === "featured") out.sort((a,b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || ((b.year||0)-(a.year||0)));
-
-    grid.innerHTML = "";
-    out.forEach(p => grid.appendChild(renderProjectCard(p)));
-
-    if (!out.length) {
-      grid.appendChild(el("div", { class: "card card--wide" }, [
-        el("h3", { text: "No matches" }),
-        el("p", { class: "muted", text: "Try a different tag or search query." })
-      ]));
-    }
-  }
-
-  [search, tagSel, sortSel].forEach(x => x && x.addEventListener("input", apply));
   apply();
 }
 
@@ -766,7 +687,7 @@ function assetUrl(src) {
   if (!src) return "";
   if (src.startsWith("http://") || src.startsWith("https://")) return src;
   const clean = src.replace(/^\//, "");
-  return getBasePath() + clean;
+  return "/" + clean;
 }
 
 function startRandomOverlay(node, opts = {}) {
@@ -1410,12 +1331,11 @@ async function initProjectPage() {
 document.addEventListener("DOMContentLoaded", async () => {
   try {
     await initHomeProjects();
-    await initProjectsIndex();
     await initProjectPage();
   } catch (err) {
     console.error(err);
     // Soft fail: show a helpful card if the mount exists.
-    const mounts = ["featured-projects", "projects-grid", "proj-body"]
+    const mounts = ["featured-projects", "proj-body"]
       .map(id => document.getElementById(id))
       .filter(Boolean);
 
@@ -1423,7 +1343,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       m.innerHTML = "";
       m.appendChild(el("div", { class: "card card--wide" }, [
         el("h3", { text: "Load error" }),
-        el("p", { class: "muted", text: "Could not load assets/data/projects/index.json or a project detail file. Check paths and GitHub Pages settings." })
+        el("p", { class: "muted", text: "Could not load project data. Please try refreshing the page." })
       ]));
     });
   }
